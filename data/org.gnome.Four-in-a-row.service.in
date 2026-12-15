@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.gnome.Four-in-a-row
-Exec=@bindir@/four-in-a-row --gapplication-service

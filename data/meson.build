@@ -1,73 +1,60 @@
-# Make D-Bus activatable
+# D-Bus activation
 service_conf = configuration_data()
 service_conf.set('bindir', bindir)
-
-service = project_id + '.service'
-
 configure_file(
-  input: service + '.in',
-  output: service,
-  install: true,
-  install_dir: join_paths(datadir, 'dbus-1', 'services'),
-  configuration: service_conf
+    input: application_id + '.service.in',
+    output: application_id + '.service',
+    install: true,
+    install_dir: datadir / 'dbus-1' / 'services',
+    configuration: service_conf
 )
 
 # Desktop file
 desktop_file = i18n.merge_file(
-    input: '@0@.desktop.in'.format(application_id),
-    output: '@0@.desktop'.format(application_id),
-    po_dir: join_paths(meson.source_root(), 'po'),
+    input: application_id + '.desktop.in',
+    output: application_id + '.desktop',
+    po_dir: meson.project_source_root() / 'po',
     type: 'desktop',
     install: true,
-    install_dir: join_paths(get_option('datadir'), 'applications')
+    install_dir: get_option('datadir') / 'applications'
 )
-
-# Validate desktop file
 if desktop_file_validate.found()
-  test(
-    'validate-desktop',
-    desktop_file_validate,
-    args: [
-      desktop_file.full_path()
-    ]
-  )
+    test('validate-desktop', desktop_file_validate, args: [desktop_file.full_path()])
 endif
 
 # Metainfo file
 metainfo_file = i18n.merge_file(
-    input: '@0@.metainfo.xml.in'.format(application_id),
-    output: '@0@.metainfo.xml'.format(application_id),
-    po_dir: join_paths(meson.source_root(), 'po'),
+    input: application_id + '.metainfo.xml.in',
+    output: application_id + '.metainfo.xml',
+    po_dir: meson.project_source_root() / 'po',
     install: true,
-    install_dir: join_paths(get_option('datadir'), 'metainfo')
+    install_dir: get_option('datadir') / 'metainfo'
 )
-
-# Validate Metainfo file
-if appstream_cli.found()
-  test(
-    'validate-metainfo', appstream_cli,
-    args: [
-      'validate', '--no-net', '--explain', metainfo_file.full_path()
-    ]
-  )
+if appstreamcli.found()
+    test('validate-metainfo', appstreamcli,
+         args: ['validate', '--no-net', '--explain', metainfo_file.full_path()])
 endif
 
-# Install man page
-install_man('@0@.6'.format(meson.project_name()))
+# GSettings schema
+install_data(application_id + '.gschema.xml',
+             install_dir: get_option('datadir') / 'glib-2.0' / 'schemas')
+if glib_compile_schemas.found()
+    test('validate-schema', glib_compile_schemas,
+         args: ['--strict', '--dry-run', meson.current_source_dir()])
+endif
 
-# Install GSchema file
-install_data(
-  '@0@.gschema.xml'.format(application_id),
-  install_dir : join_paths(get_option('datadir'), 'glib-2.0', 'schemas')
-)
+# Man page
+install_man(meson.project_name() + '.6')
 
-install_data(
-    [
-        'sounds/bad.ogg',
-        'sounds/bonus.ogg',
-        'sounds/reverse.ogg',
-        'sounds/slide.ogg'
-    ],
-    install_dir: soundsdir
+# Icons
+install_data('icons/' + application_id + '.svg',
+             install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'apps')
+install_data('icons/' + application_id + '-symbolic.svg',
+             install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'symbolic' / 'apps')
+
+# Resources
+resources = gnome.compile_resources(
+    'claude-four-in-a-row-resources',
+    'claude-four-in-a-row.gresource.xml',
+    c_name: 'four_in_a_row'
 )
-subdir('icons')

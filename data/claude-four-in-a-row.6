@@ -13,21 +13,37 @@
 .\"You should have received a copy of the GNU General Public License along
 .\"with this program; if not, write to the Free Software Foundation, Inc.,
 .\"51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
-.TH four-in-a-row 6 "2007\-06\-06" "GNOME"
+.TH claude-four-in-a-row 6 "2026\-12\-16"
 .SH NAME
-Four-in-a-Row \- four-in-a-row game for GNOME
+claude-four-in-a-row \- connect four tiles in a row
 .SH SYNOPSIS
-.B four-in-a-row
+.B claude-four-in-a-row
 .RI [ OPTION... ]
 .SH DESCRIPTION
 The object of the game is to build a line of four of your marbles
 while trying to stop your opponent (human or computer) building a line
 of his or her own. A line can be horizontal, vertical or diagonal.
 .SH OPTIONS
-This program only accepts the standard GNOME and GTK options.
+.TP
+.BR \-l ", " \-\-level =\fILEVEL\fR
+Set the level of the computer's AI: 1 (easy), 2 (medium) or 3 (hard).
+.TP
+.BR \-s ", " \-\-size =\fISIZE\fR
+Size of the board, from 4 to 16 (default: 7).
+.TP
+.BR \-t ", " \-\-target =\fITARGET\fR
+Length of a winning line (default: 4).
+.TP
+.B \-\-mute
+Turn off the sound.
+.TP
+.B \-\-unmute
+Turn on the sound.
+.TP
+.BR \-v ", " \-\-version
+Print release version and exit.
 .SH AUTHORS
-.B four-in-a-row
-was written by Tim Musson <trmusson@ihug.co.nz> and David Neary
+Four-in-a-row was written by Tim Musson <trmusson@ihug.co.nz> and David Neary
 <bolsh@gimp.org>.
 .P
 This manual page was written by Sven Arvidsson <sa@whiz.se>,

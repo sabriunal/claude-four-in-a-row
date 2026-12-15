@@ -1,15 +1,12 @@
 # List of source files containing translatable strings.
 # Please keep this file in alphabetical order.
-data/ui/fiar-screens.ui
-data/ui/four-in-a-row.ui
-data/ui/help-overlay.ui
-data/ui/history-button.ui
-data/org.gnome.Four-in-a-row.desktop.in
-data/org.gnome.Four-in-a-row.gschema.xml
-data/org.gnome.Four-in-a-row.metainfo.xml.in
-src/four-in-a-row.vala
-src/game-window.vala
-src/history-button.vala
-src/new-game-screen.vala
+data/io.github.sabriunal.claude-four-in-a-row.desktop.in
+data/io.github.sabriunal.claude-four-in-a-row.gschema.xml
+data/io.github.sabriunal.claude-four-in-a-row.metainfo.xml.in
+data/ui/scorebox.ui
+data/ui/shortcuts-dialog.ui
+data/ui/window.ui
+src/application.vala
+src/game-board-view.vala
 src/scorebox.vala
 src/theme.vala

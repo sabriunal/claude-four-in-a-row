@@ -1,3 +1,18 @@
+4.0.0 - December 16, 2026
+=========================
+
+Unofficial GTK 4 port, with a new application ID
+(io.github.sabriunal.claude-four-in-a-row).
+
+- Port to GTK 4 and libadwaita (navigation view, toggle groups, adaptive
+  header bar, About and Shortcuts dialogs)
+- Board rendered directly from the SVG themes, sharp at any scale factor
+- The marble follows the pointer over the board
+- Sounds are played with GtkMediaFile; libcanberra and GSound are no
+  longer needed
+- New scalable application icon
+- Command-line options documented in the manual page
+
 3.38.1 – October 3, 2020
 =============================
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/sabriunal/claude-four-in-a-row">
+    <file>style.css</file>
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/scorebox.ui</file>
+    <file preprocess="xml-stripblanks" alias="shortcuts-dialog.ui">ui/shortcuts-dialog.ui</file>
+    <file preprocess="xml-stripblanks" compressed="true">themes/tileset_50x50_faenza-glines-icon1.svg</file>
+    <file preprocess="xml-stripblanks" compressed="true">themes/tileset_50x50_faenza-glines-icon2.svg</file>
+    <file preprocess="xml-stripblanks" compressed="true">themes/tileset_50x50_faenza-gnect-icon.svg</file>
+    <file preprocess="xml-stripblanks" compressed="true">themes/tileset_50x50_hcinverse.svg</file>
+    <file preprocess="xml-stripblanks" compressed="true">themes/tileset_50x50_hcontrast.svg</file>
+    <file alias="themes/bg_toplight.png">bg_toplight.png</file>
+    <file>sounds/bad.ogg</file>
+    <file>sounds/bonus.ogg</file>
+    <file>sounds/reverse.ogg</file>
+    <file>sounds/slide.ogg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/io.github.sabriunal.claude-four-in-a-row.svg">icons/io.github.sabriunal.claude-four-in-a-row.svg</file>
+  </gresource>
+</gresources>

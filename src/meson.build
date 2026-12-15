@@ -16,21 +16,16 @@ test('four-in-a-row-tests',
     timeout: 180)
 
 # Application
-resources = gnome.compile_resources (meson.project_name(), 'four-in-a-row.gresource.xml')
-
 sources = files(
-    'adaptative-window.vala',
     'ai.vala',
-    'four-in-a-row.vala',
-    'game-actionbar.vala',
+    'application.vala',
     'game-board-view.vala',
     'game-board.vala',
-    'game-window.vala',
-    'history-button.vala',
-    'new-game-screen.vala',
+    'player-indicator.vala',
     'player.vala',
     'scorebox.vala',
     'theme.vala',
+    'window.vala',
     'vapi/config.vapi'
 )
 
@@ -38,19 +33,20 @@ executable(
     meson.project_name(),
     sources + resources,
     dependencies: [
+        adw_dependency,
+        gio_dependency,
         glib_dependency,
-        gsound_dependency,
         gtk_dependency,
-        posix_dependency,
-        rsvg_dependency
+        rsvg_dependency,
+        valac.find_library('posix')
+    ],
+    include_directories: include_directories('..'),
+    vala_args: [
+        '--target-glib', '2.80',
+        '--enable-experimental-non-null'
     ],
     c_args: [
-        '-include', 'config.h'
-    ],
-    vala_args: [
-        '--target-glib', '2.44',
-        '--vapidir', join_paths(meson.current_source_dir(), 'vapi'),
-        '--enable-experimental-non-null'
+        '-w'
     ],
     install: true,
     install_dir: get_option('bindir')

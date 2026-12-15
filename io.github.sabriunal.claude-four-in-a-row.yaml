@@ -1,0 +1,26 @@
+app-id: io.github.sabriunal.claude-four-in-a-row
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: claude-four-in-a-row
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/man
+modules:
+  - name: claude-four-in-a-row
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: ./
+        skip:
+          - build-dir
+          - repo
+          - _build
+          - .flatpak-builder

@@ -1,0 +1,21 @@
+/* Four-in-a-row — GTK 4 stylesheet */
+
+.status-label {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.player-indicator {
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.setup-box .heading {
+  margin-bottom: 6px;
+}
+
+.start-game-button {
+  min-height: 48px;
+  min-width: 200px;
+  margin-top: 12px;
+}

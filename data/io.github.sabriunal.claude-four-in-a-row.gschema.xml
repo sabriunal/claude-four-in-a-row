@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="claude-four-in-a-row">
+  <enum id="io.github.sabriunal.claude-four-in-a-row.first-player">
+    <value value="0" nick="human"/>
+    <value value="1" nick="computer"/>
+  </enum>
+
+  <schema id="io.github.sabriunal.claude-four-in-a-row" path="/io/github/sabriunal/claude-four-in-a-row/">
+    <key name="first-player" enum="io.github.sabriunal.claude-four-in-a-row.first-player">
+      <default>'human'</default>
+      <summary>Who starts</summary>
+      <description>Specifies who will start the next one-player game. Ignored for two-player games.</description>
+    </key>
+    <key name="num-players" type="i">
+      <default>1</default>
+      <range min="1" max="2"/>
+      <summary>Number of players</summary>
+    </key>
+    <key name="opponent" type="i">
+      <range min="1" max="3"/>
+      <default>1</default>
+      <summary>Opponent</summary>
+      <description>From 1, the easiest, to 3, the hardest. Ignored for two-player games.</description>
+    </key>
+    <key name="theme-id" type="i">
+      <default>4</default>
+      <range min="0" max="4"/>
+      <summary>Theme ID</summary>
+      <description>A number specifying the preferred theme.</description>
+    </key>
+    <key name="sound" type="b">
+      <default>true</default>
+      <summary>Sound</summary>
+      <description>Whether or not to play event sounds.</description>
+    </key>
+    <key name="key-left" type="i">
+      <default>65361</default>
+      <summary>Move left</summary>
+      <description>Key press to move left.</description>
+    </key>
+    <key name="key-right" type="i">
+      <default>65363</default>
+      <summary>Move right</summary>
+      <description>Key press to move right.</description>
+    </key>
+    <key name="key-drop" type="i">
+      <default>65364</default>
+      <summary>Drop marble</summary>
+      <description>Key press to drop a marble.</description>
+    </key>
+    <key name="window-width" type="i">
+      <default>640</default>
+      <summary>The width of the window</summary>
+      <description>The width of the main window in pixels.</description>
+    </key>
+    <key name="window-height" type="i">
+      <default>680</default>
+      <summary>The height of the window</summary>
+      <description>The height of the main window in pixels.</description>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>A flag to enable maximized mode</summary>
+      <description>If “true”, the main window starts in maximized mode.</description>
+    </key>
+  </schema>
+</schemalist>

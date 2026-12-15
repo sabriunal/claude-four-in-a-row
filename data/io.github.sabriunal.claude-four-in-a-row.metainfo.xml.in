@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2013 Michael Catanzaro -->
+<component type="desktop-application">
+  <id>io.github.sabriunal.claude-four-in-a-row</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Four-in-a-row</name>
+  <summary>Make lines of the same color to win</summary>
+  <description>
+    <p>
+      A family classic, the objective of Four-in-a-row is to build a line of four
+      of your marbles while trying to stop your opponent (human or computer) from
+      building a line of his or her own. A line can be horizontal, vertical or
+      diagonal. The first player to connect four in a row is the winner!
+    </p>
+    <p>
+      Four-in-a-row features multiple difficulty levels. If you’re having trouble,
+      you can always ask for a hint.
+    </p>
+    <p>
+      This is an unofficial GTK 4 and libadwaita port of GNOME Four-in-a-row.
+    </p>
+  </description>
+  <developer id="io.github.sabriunal">
+    <name translate="no">Sabri Ünal</name>
+  </developer>
+  <launchable type="desktop-id">io.github.sabriunal.claude-four-in-a-row.desktop</launchable>
+  <url type="homepage">https://github.com/sabriunal/claude-four-in-a-row</url>
+  <url type="bugtracker">https://github.com/sabriunal/claude-four-in-a-row/issues</url>
+  <url type="vcs-browser">https://github.com/sabriunal/claude-four-in-a-row</url>
+  <translation type="gettext">claude-four-in-a-row</translation>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="4.0.0" date="2026-12-16" type="stable">
+      <description>
+        <p>Port to GTK 4 and libadwaita:</p>
+        <ul>
+          <li>Adaptive interface built with libadwaita</li>
+          <li>Crisp board rendering on high resolution displays</li>
+          <li>The marble follows the pointer over the board</li>
+          <li>Sounds played by GTK, without libcanberra</li>
+          <li>New application icon</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

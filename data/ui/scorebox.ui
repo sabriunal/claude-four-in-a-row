@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+   This file is part of Four-in-a-row.
+
+   Four-in-a-row is free software: you can redistribute it and/or
+   modify it under the terms of the GNU General Public License as published
+   by the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   Four-in-a-row is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License along
+   with Four-in-a-row.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<interface domain="claude-four-in-a-row">
+  <requires lib="gtk" version="4.18"/>
+  <requires lib="libadwaita" version="1.8"/>
+  <template class="Scorebox" parent="AdwDialog">
+    <!-- Translators: title of the Scores dialog; plural noun -->
+    <property name="title" translatable="yes">Scores</property>
+    <property name="content-width">320</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwActionRow" id="row_top">
+                    <child type="suffix">
+                      <object class="GtkLabel" id="label_score_top">
+                        <style>
+                          <class name="numeric"/>
+                          <class name="title-4"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow" id="row_mid">
+                    <child type="suffix">
+                      <object class="GtkLabel" id="label_score_mid">
+                        <style>
+                          <class name="numeric"/>
+                          <class name="title-4"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <!-- Translators: in the Scores dialog, label of the line where is indicated the number of tie games -->
+                    <property name="title" translatable="yes">Drawn:</property>
+                    <child type="suffix">
+                      <object class="GtkLabel" id="label_score_end">
+                        <style>
+                          <class name="numeric"/>
+                          <class name="title-4"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>
