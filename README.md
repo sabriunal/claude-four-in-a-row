@@ -4,6 +4,8 @@
 
 > This is 100% (Claude Code) port of GNOME Four-in-a-row. Not intended to be published on any softqare store. 
 
+![](./data/screenshot.png)
+
 An unofficial GTK 4 and libadwaita port of GNOME Four-in-a-row, the classic
 game where two players drop marbles in a grid and try to make a line of four.
 
