@@ -1008,17 +1008,23 @@ private class FourInARow : Adw.Application
 
     private void on_help_contents ()
     {
-        var launcher = new Gtk.UriLauncher ("help:claude-four-in-a-row");
-        launcher.launch.begin (window, null, (obj, res) => {
-                try
-                {
-                    launcher.launch.end (res);
-                }
-                catch (Error error)
-                {
-                    warning ("Failed to show help: %s", error.message);
-                }
-            });
+        /* The help: URI is handled by the desktop, out of the Flatpak sandbox: other desktops than GNOME
+         * (KDE for example) do not open it, and even Yelp cannot see the help installed in the sandbox.
+         * The GNOME runtime ships Yelp, so start it from inside, where the help is installed. */
+        string? yelp = Environment.find_program_in_path ("yelp");
+        if (yelp == null)
+        {
+            warning ("Failed to show help: Yelp is not installed");
+            return;
+        }
+        try
+        {
+            new Subprocess.newv ({ (!) yelp, "help:claude-four-in-a-row" }, SubprocessFlags.NONE);
+        }
+        catch (Error e)
+        {
+            warning ("Failed to show help: %s", e.message);
+        }
     }
 
     /*\

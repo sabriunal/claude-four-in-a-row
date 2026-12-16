@@ -11,6 +11,8 @@ Unofficial GTK 4 port, with a new application ID
 - Sounds are played with GtkMediaFile; libcanberra and GSound are no
   longer needed
 - New scalable application icon
+- Help starts Yelp from inside the Flatpak, where the manual is installed,
+  so it also opens on other desktops than GNOME
 - Command-line options documented in the manual page
 
 3.38.1 – October 3, 2020
